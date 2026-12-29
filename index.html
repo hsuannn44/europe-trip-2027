@@ -1060,6 +1060,7 @@
         city: '捷克・布拉格',
         color: '#C45B43',
         name: 'R16 Residences Prague',
+        mapsQuery: 'R16 Residences Prague',
         price: '€106.88',
         payer: '萱',
         status: '未扣款（1/23 Booking 扣款）',
@@ -1073,6 +1074,7 @@
         city: '跨國臥鋪火車',
         color: '#4A6B7C',
         name: 'ČD 臥鋪火車 EN 10577',
+        mapsQuery: 'Praha hlavní nádraží',
         price: 'NT$8,805',
         payer: 'Nick',
         status: '已扣款完成',
@@ -1086,6 +1088,7 @@
         city: '匈牙利・布達佩斯',
         color: '#D69A3A',
         name: 'T62 Hotel',
+        mapsQuery: 'T62 Hotel Budapest',
         price: '€321.60（NT$11,573）',
         payer: '共同',
         status: '已扣款完成',
@@ -1099,6 +1102,7 @@
         city: '奧地利・維也納',
         color: '#8E4B5B',
         name: 'Adina Serviced Apartments Vienna',
+        mapsQuery: 'Adina Serviced Apartments Vienna',
         price: '€295.95',
         payer: '萱',
         status: '修改訂單・待扣款',
@@ -1112,6 +1116,7 @@
         city: '奧地利・薩爾茲堡',
         color: '#5E7E63',
         name: 'Hotel Salzburg-Hauptbahnhof',
+        mapsQuery: 'Hotel Salzburg-Hauptbahnhof',
         price: '€84.24',
         payer: '萱',
         status: '未扣款（Booking 扣款）',
@@ -1125,6 +1130,7 @@
         city: '奧地利・哈修塔特',
         color: '#4A6B7C',
         name: 'Seewirt - Zauner',
+        mapsQuery: 'Seewirt Zauner Hallstatt',
         price: '€178（NT$6,405）',
         payer: '萱',
         status: '已扣款完成',
@@ -1138,6 +1144,7 @@
         city: '捷克・庫倫洛夫 (CK小鎮)',
         color: '#C45B43',
         name: 'Penzion Landauer',
+        mapsQuery: 'Penzion Landauer Český Krumlov',
         price: '€78.53',
         payer: '入住付費',
         status: '未支付（現場入住付費）',
@@ -1151,6 +1158,7 @@
         city: '捷克・布拉格',
         color: '#C45B43',
         name: 'R16 Residences Prague',
+        mapsQuery: 'R16 Residences Prague',
         price: '€226.04',
         payer: '共同',
         status: '未扣款（2/3 Booking 扣款）',
@@ -1166,154 +1174,154 @@
         accent: '#C45B43', stay: '機上過夜（星宇航空 JX101）',
         highlight: '航班異動提醒：21:15 起飛，當天記得多請假提前整理行李！',
         stops: [
-          { time: '18:30', mode: '巴士/機捷', modeIcon: 'bus', title: '抵達桃園國際機場第二航廈 (TPE T2)', duration: '約 2.5 小時', note: '辦理登機、託運行李、確認護照與申根英文保險證明。' },
-          { time: '21:15', mode: '飛機', modeIcon: 'plane', title: '搭乘星宇航空 JX101 飛往布拉格 (PRG T1)', duration: '飛行過夜', note: '備妥頸枕、口罩、保濕乳液與機上外套。' }
+          { time: '18:30', mode: '巴士/機捷', modeIcon: 'bus', title: '抵達桃園國際機場第二航廈 (TPE T2)', mapsQuery: 'Taiwan Taoyuan International Airport Terminal 2', duration: '約 2.5 小時', note: '辦理登機、託運行李、確認護照與申根英文保險證明。' },
+          { time: '21:15', mode: '飛機', modeIcon: 'plane', title: '搭乘星宇航空 JX101 飛往布拉格 (PRG T1)', mapsQuery: 'Václav Havel Airport Prague Terminal 1', duration: '飛行過夜', note: '備妥頸枕、口罩、保濕乳液與機上外套。' }
         ]
       },
       {
         day: 2, date: '2027/01/30', shortDate: '1/30', weekday: '六', city: '布拉格', countryFlag: '🇨🇿',
-        accent: '#C45B43', stay: 'R16 Residences Prague（布拉格）',
+        accent: '#C45B43', stay: 'R16 Residences Prague（布拉格）', stayMapsQuery: 'R16 Residences Prague',
         highlight: '初訪百塔之城！用 PID Lítačka App 買 24h 券（140 CZK，免費含 1 件大行李）或 90 分鐘票（46 CZK）+ 行李票（20 CZK）。',
         stops: [
-          { time: '06:05', mode: '飛機', modeIcon: 'plane', title: '抵達布拉格機場 T1 & 啟用 PID Lítačka 交通票', duration: '約 1.5 小時', note: '注意 App 啟用後有 1–2 分鐘防作弊倒數，上車前先按 Activate！' },
-          { time: '08:30', mode: '地鐵/巴士', modeIcon: 'train-front', title: '前往 R16 Residences Prague 寄放行李', duration: '約 45 分鐘', note: '換上防風長大衣與防滑靴，準備老城散步。' },
-          { time: '10:30', mode: '步行', modeIcon: 'footprints', title: '火藥塔 (Powder Tower)', duration: '約 45 分鐘', note: '哥德式老城入口地標，感受布拉格紅瓦與石板路。' },
-          { time: '11:30', mode: '步行', modeIcon: 'footprints', title: '老城廣場 & 天文鐘', duration: '約 2 小時', note: '整點看天文鐘報時，周邊午餐暖胃。' },
-          { time: '14:00', mode: '步行', modeIcon: 'footprints', title: '查理大橋 & 伏爾塔瓦河畔漫步', duration: '約 2 小時', note: '16:30 天黑前捕捉冬日柔和斜陽與橋上雕像剪影。' }
+          { time: '06:05', mode: '飛機', modeIcon: 'plane', title: '抵達布拉格機場 T1 & 啟用 PID Lítačka 交通票', mapsQuery: 'Václav Havel Airport Prague Terminal 1', duration: '約 1.5 小時', note: '注意 App 啟用後有 1–2 分鐘防作弊倒數，上車前先按 Activate！' },
+          { time: '08:30', mode: '地鐵/巴士', modeIcon: 'train-front', title: '前往 R16 Residences Prague 寄放行李', mapsQuery: 'R16 Residences Prague', duration: '約 45 分鐘', note: '換上防風長大衣與防滑靴，準備老城散步。' },
+          { time: '10:30', mode: '步行', modeIcon: 'footprints', title: '火藥塔 (Powder Tower)', mapsQuery: 'The Powder Tower Prague', duration: '約 45 分鐘', note: '哥德式老城入口地標，感受布拉格紅瓦與石板路。' },
+          { time: '11:30', mode: '步行', modeIcon: 'footprints', title: '老城廣場 & 天文鐘', mapsQuery: 'Prague Astronomical Clock Old Town Square', duration: '約 2 小時', note: '整點看天文鐘報時，周邊午餐暖胃。' },
+          { time: '14:00', mode: '步行', modeIcon: 'footprints', title: '查理大橋 & 伏爾塔瓦河畔漫步', mapsQuery: 'Charles Bridge Prague', duration: '約 2 小時', note: '16:30 天黑前捕捉冬日柔和斜陽與橋上雕像剪影。' }
         ]
       },
       {
         day: 3, date: '2027/01/31', shortDate: '1/31', weekday: '日', city: '布拉格 ➔ 夜車', countryFlag: '🇨🇿🚆🇭🇺',
-        accent: '#4A6B7C', stay: 'EN 10577 跨國臥鋪火車（已購票）',
+        accent: '#4A6B7C', stay: 'EN 10577 跨國臥鋪火車（已購票）', stayMapsQuery: 'Praha hlavní nádraží',
         highlight: '退房時寄放一件大行李箱在 R16 飯店！晚上搭 21:58 臥鋪夜車直奔布達佩斯。',
         stops: [
-          { time: '09:30', mode: '路面電車', modeIcon: 'tram-front', title: '布拉格城堡區（聖維特大教堂、黃金巷）', duration: '約 3.5 小時', note: '趁白天光線充足參觀哥德式教堂彩繪玻璃與童話感黃金巷。' },
-          { time: '14:30', mode: '步行', modeIcon: 'footprints', title: '小城區散步 & 室內咖啡館休息', duration: '約 2.5 小時', note: '下午天黑後躲進室內咖啡館避寒、吃晚餐，順便幫相機回溫充電。' },
-          { time: '20:30', mode: '地鐵/步行', modeIcon: 'train-front', title: '回 R16 拿隨身行李 ➔ 前往 Praha hl. n. 中央車站', duration: '約 1 小時', note: '確認大行李箱妥善寄放於 R16 飯店。' },
-          { time: '21:58', mode: '臥鋪火車', modeIcon: 'bed-double', title: '搭乘 ČD 臥鋪火車 EN 10577 前往布達佩斯', duration: '過夜 10.5 小時', note: '已完成購票，直達 Budapest-Nyugati（西站）。' }
+          { time: '09:30', mode: '路面電車', modeIcon: 'tram-front', title: '布拉格城堡區（聖維特大教堂、黃金巷）', mapsQuery: 'Prague Castle St. Vitus Cathedral', duration: '約 3.5 小時', note: '趁白天光線充足參觀哥德式教堂彩繪玻璃與童話感黃金巷。' },
+          { time: '14:30', mode: '步行', modeIcon: 'footprints', title: '小城區散步 & 室內咖啡館休息', mapsQuery: 'Malá Strana Prague', duration: '約 2.5 小時', note: '下午天黑後躲進室內咖啡館避寒、吃晚餐，順便幫相機回溫充電。' },
+          { time: '20:30', mode: '地鐵/步行', modeIcon: 'train-front', title: '回 R16 拿隨身行李 ➔ 前往 Praha hl. n. 中央車站', mapsQuery: 'Praha hlavní nádraží', duration: '約 1 小時', note: '確認大行李箱妥善寄放於 R16 飯店。' },
+          { time: '21:58', mode: '臥鋪火車', modeIcon: 'bed-double', title: '搭乘 ČD 臥鋪火車 EN 10577 前往布達佩斯', mapsQuery: 'Praha hlavní nádraží', duration: '過夜 10.5 小時', note: '已完成購票，直達 Budapest-Nyugati（西站）。' }
         ]
       },
       {
         day: 4, date: '2027/02/01', shortDate: '2/1', weekday: '一', city: '布達佩斯', countryFlag: '🇭🇺',
-        accent: '#D69A3A', stay: 'T62 Hotel（含早餐・布達佩斯西站旁）',
+        accent: '#D69A3A', stay: 'T62 Hotel（含早餐・布達佩斯西站旁）', stayMapsQuery: 'T62 Hotel Budapest',
         highlight: '建議在紫色售票機或 BudapestGO App 買 72 小時交通卡，搭最美 2 號黃色路面電車賞多瑙河！',
         stops: [
-          { time: '08:29', mode: '臥鋪火車', modeIcon: 'train-front', title: '抵達布達佩斯西站 (Budapest-Nyugati) & 飯店 Check-in', duration: '約 1.5 小時', note: 'T62 Hotel 就在西站附近，放行李稍作梳洗。' },
-          { time: '11:00', mode: '路面電車', modeIcon: 'tram-front', title: '匈牙利國會大廈 & 多瑙河岸漫步', duration: '約 2.5 小時', note: '搭乘世界最美「2 號黃色路面電車」吹暖氣看河岸全景。' },
-          { time: '14:30', mode: '步行', modeIcon: 'footprints', title: '聖伊什特萬聖殿巡禮', duration: '約 1.5 小時', note: '宏偉新古典主義圓頂聖殿，周邊可順道吃煙囪捲或暖呼呼燉牛肉。' }
+          { time: '08:29', mode: '臥鋪火車', modeIcon: 'train-front', title: '抵達布達佩斯西站 (Budapest-Nyugati) & 飯店 Check-in', mapsQuery: 'Budapest-Nyugati Railway Station', duration: '約 1.5 小時', note: 'T62 Hotel 就在西站附近，放行李稍作梳洗。' },
+          { time: '11:00', mode: '路面電車', modeIcon: 'tram-front', title: '匈牙利國會大廈 & 多瑙河岸漫步', mapsQuery: 'Hungarian Parliament Building Budapest', duration: '約 2.5 小時', note: '搭乘世界最美「2 號黃色路面電車」吹暖氣看河岸全景。' },
+          { time: '14:30', mode: '步行', modeIcon: 'footprints', title: '聖伊什特萬聖殿巡禮', mapsQuery: 'St. Stephen\'s Basilica Budapest', duration: '約 1.5 小時', note: '宏偉新古典主義圓頂聖殿，周邊可順道吃煙囪捲或暖呼呼燉牛肉。' }
         ]
       },
       {
         day: 5, date: '2027/02/02', shortDate: '2/2', weekday: '二', city: '布達佩斯', countryFlag: '🇭🇺',
-        accent: '#D69A3A', stay: 'T62 Hotel（含早餐・布達佩斯西站旁）',
+        accent: '#D69A3A', stay: 'T62 Hotel（含早餐・布達佩斯西站旁）', stayMapsQuery: 'T62 Hotel Budapest',
         highlight: '經典布達城堡區一日漫遊，午後躲進華麗歐式咖啡館享受下午茶。',
         stops: [
-          { time: '09:30', mode: '巴士/地鐵', modeIcon: 'bus', title: '布達城堡區：漁人堡 & 馬加什教堂', duration: '約 3.5 小時', note: '從漁人堡白色拱門俯瞰多瑙河與對岸國會大廈，超好拍！' },
-          { time: '14:30', mode: '步行/電車', modeIcon: 'tram-front', title: '布達佩斯經典咖啡館下午茶', duration: '約 2 小時', note: '傍晚前進入溫暖華麗的咖啡館歇腳，享受甜點與熱咖啡。' }
+          { time: '09:30', mode: '巴士/地鐵', modeIcon: 'bus', title: '布達城堡區：漁人堡 & 馬加什教堂', mapsQuery: 'Fisherman\'s Bastion Budapest', duration: '約 3.5 小時', note: '從漁人堡白色拱門俯瞰多瑙河與對岸國會大廈，超好拍！' },
+          { time: '14:30', mode: '步行/電車', modeIcon: 'tram-front', title: '布達佩斯經典咖啡館下午茶', mapsQuery: 'New York Café Budapest', duration: '約 2 小時', note: '傍晚前進入溫暖華麗的咖啡館歇腳，享受甜點與熱咖啡。' }
         ]
       },
       {
         day: 6, date: '2027/02/03', shortDate: '2/3', weekday: '三', city: '布達佩斯', countryFlag: '🇭🇺',
-        accent: '#D69A3A', stay: 'T62 Hotel（含早餐・布達佩斯西站旁）',
+        accent: '#D69A3A', stay: 'T62 Hotel（含早餐・布達佩斯西站旁）', stayMapsQuery: 'T62 Hotel Budapest',
         highlight: '安德拉什大街建築巡禮＋世界最美書店咖啡館 Book Café＋夜晚廢墟酒吧微醺探索！',
         stops: [
-          { time: '10:00', mode: '地鐵/步行', modeIcon: 'train-front', title: '安德拉什大街 (Andrássy út) & 匈牙利國家歌劇院', duration: '約 2.5 小時', note: '世界遺產林蔭大道，欣賞新文藝復興建築與精品街。' },
-          { time: '13:30', mode: '地鐵', modeIcon: 'train-front', title: '城市公園 & 華麗 Book Café（Lotz Hall）', duration: '約 2.5 小時', note: '在金色壁畫穹頂下喝咖啡，冬日最夢幻的室內避寒點。' },
-          { time: '17:30', mode: '步行/電車', modeIcon: 'footprints', title: '猶太區廢墟酒吧探索（如 Szimpla Kert）', duration: '約 2.5 小時', note: '布達佩斯最具代表性的復古迷幻夜生活地標。' }
+          { time: '10:00', mode: '地鐵/步行', modeIcon: 'train-front', title: '安德拉什大街 (Andrássy út) & 匈牙利國家歌劇院', mapsQuery: 'Hungarian State Opera Budapest', duration: '約 2.5 小時', note: '世界遺產林蔭大道，欣賞新文藝復興建築與精品街。' },
+          { time: '13:30', mode: '地鐵', modeIcon: 'train-front', title: '城市公園 & 華麗 Book Café（Lotz Hall）', mapsQuery: 'Párisi Nagyáruház Lotz Hall Budapest', duration: '約 2.5 小時', note: '在金色壁畫穹頂下喝咖啡，冬日最夢幻的室內避寒點。' },
+          { time: '17:30', mode: '步行/電車', modeIcon: 'footprints', title: '猶太區廢墟酒吧探索（如 Szimpla Kert）', mapsQuery: 'Szimpla Kert Budapest', duration: '約 2.5 小時', note: '布達佩斯最具代表性的復古迷幻夜生活地標。' }
         ]
       },
       {
         day: 7, date: '2027/02/04', shortDate: '2/4', weekday: '四', city: '布達佩斯', countryFlag: '🇭🇺',
-        accent: '#D69A3A', stay: 'T62 Hotel（含早餐・布達佩斯西站旁）',
+        accent: '#D69A3A', stay: 'T62 Hotel（含早餐・布達佩斯西站旁）', stayMapsQuery: 'T62 Hotel Budapest',
         highlight: '蓋勒特山交通秘訣：「公車上山、走路下山」最省力！',
         stops: [
-          { time: '10:00', mode: '路面電車', modeIcon: 'tram-front', title: '布達佩斯中央市場 (Nagy Vásárcsarnok)', duration: '約 2.5 小時', note: '一樓買紅椒粉伴手禮、二樓吃現炸 Lángos 與傳統匈牙利料理。' },
-          { time: '13:30', mode: '巴士/步行', modeIcon: 'bus', title: '蓋勒特山 (Gellért Hill) 登高俯瞰多瑙河', duration: '約 2 小時', note: '推薦搭公車上山、步行下山，輕鬆收穫整座城市與橋樑全景。' }
+          { time: '10:00', mode: '路面電車', modeIcon: 'tram-front', title: '布達佩斯中央市場 (Nagy Vásárcsarnok)', mapsQuery: 'Central Market Hall Budapest', duration: '約 2.5 小時', note: '一樓買紅椒粉伴手禮、二樓吃現炸 Lángos 與傳統匈牙利料理。' },
+          { time: '13:30', mode: '巴士/步行', modeIcon: 'bus', title: '蓋勒特山 (Gellért Hill) 登高俯瞰多瑙河', mapsQuery: 'Gellért Hill Budapest', duration: '約 2 小時', note: '推薦搭公車上山、步行下山，輕鬆收穫整座城市與橋樑全景。' }
         ]
       },
       {
         day: 8, date: '2027/02/05', shortDate: '2/5', weekday: '五', city: '布達佩斯 ➔ 維也納', countryFlag: '🇭🇺🚆🇦🇹',
-        accent: '#8E4B5B', stay: 'Adina Serviced Apartments Vienna（維也納）',
+        accent: '#8E4B5B', stay: 'Adina Serviced Apartments Vienna（維也納）', stayMapsQuery: 'Adina Serviced Apartments Vienna',
         highlight: '跨國火車 RJX62（已購票）由東站 Keleti 出發！晚上 20:30 沃蒂夫教堂光影秀（訂位 #1270882）。',
         stops: [
-          { time: '09:30', mode: '火車', modeIcon: 'train-front', title: '搭乘 RJX62：Budapest-Keleti ➔ Wien Hbf', duration: '2 小時 50 分', note: 'T62 飯店前往東站（Keleti），建議提前 15–20 分鐘上車搶大件行李架旁座位。' },
-          { time: '12:20', mode: '步行/地鐵', modeIcon: 'train-front', title: '抵達維也納中央車站 & 飯店放行李（買 72h 維也納交通卡）', duration: '約 1 小時', note: '72 小時卡約 €17.10；備註：除夕晚餐早 11:00。' },
-          { time: '14:00', mode: '地鐵/步行', modeIcon: 'footprints', title: '維也納舊城區漫步 ➔ 霍夫堡（茜茜博物館＋皇家寢宮）', duration: '約 2–2.5 小時', note: '全室內行程！看茜茜公主被束縛的內心世界與私人物品；可預約中央咖啡館 (cafecentral.wien)。' },
-          { time: '17:30', mode: '步行', modeIcon: 'footprints', title: '遊客中心購買 0 歐元紀念鈔 & 晚餐', duration: '約 2 小時', note: '傍晚逛老城燈飾並享用維也納晚餐。' },
-          { time: '20:30', mode: '地鐵/電車', modeIcon: 'tram-front', title: '沃蒂夫教堂 (Votivkirche) 沉浸式光影秀', duration: '約 1 小時', note: 'Booking #1270882｜推薦第 12–16 排黃色區仰角最自然、震撼度滿分！' }
+          { time: '09:30', mode: '火車', modeIcon: 'train-front', title: '搭乘 RJX62：Budapest-Keleti ➔ Wien Hbf', mapsQuery: 'Budapest-Keleti Railway Station', duration: '2 小時 50 分', note: 'T62 飯店前往東站（Keleti），建議提前 15–20 分鐘上車搶大件行李架旁座位。' },
+          { time: '12:20', mode: '步行/地鐵', modeIcon: 'train-front', title: '抵達維也納中央車站 & 飯店放行李（買 72h 維也納交通卡）', mapsQuery: 'Wien Hauptbahnhof', duration: '約 1 小時', note: '72 小時卡約 €17.10；備註：除夕晚餐早 11:00。' },
+          { time: '14:00', mode: '地鐵/步行', modeIcon: 'footprints', title: '維也納舊城區漫步 ➔ 霍夫堡（茜茜博物館＋皇家寢宮）', mapsQuery: 'Hofburg Sisi Museum Vienna', duration: '約 2–2.5 小時', note: '全室內行程！看茜茜公主被束縛的內心世界與私人物品；可預約中央咖啡館 (cafecentral.wien)。' },
+          { time: '17:30', mode: '步行', modeIcon: 'footprints', title: '遊客中心購買 0 歐元紀念鈔 & 晚餐', mapsQuery: 'Tourist-Info Vienna Albertinaplatz', duration: '約 2 小時', note: '傍晚逛老城燈飾並享用維也納晚餐。' },
+          { time: '20:30', mode: '地鐵/電車', modeIcon: 'tram-front', title: '沃蒂夫教堂 (Votivkirche) 沉浸式光影秀', mapsQuery: 'Votivkirche Vienna', duration: '約 1 小時', note: 'Booking #1270882｜推薦第 12–16 排黃色區仰角最自然、震撼度滿分！' }
         ]
       },
       {
         day: 9, date: '2027/02/06', shortDate: '2/6', weekday: '六', city: '維也納', countryFlag: '🇦🇹',
-        accent: '#8E4B5B', stay: 'Adina Serviced Apartments Vienna（維也納）',
+        accent: '#8E4B5B', stay: 'Adina Serviced Apartments Vienna（維也納）', stayMapsQuery: 'Adina Serviced Apartments Vienna',
         highlight: '上午皇宮、下午足球賽、晚上百年摩天輪！美泉宮記得提早預約 Grand Tour（附免費中文語音導覽）。',
         stops: [
-          { time: '09:30', mode: '地鐵', modeIcon: 'train-front', title: '美泉宮 (Schönbrunn Palace) Grand Tour', duration: '約 2.5–3 小時', note: '參觀宮殿內部約 40 間房，感受龐大帝國框架與皇室日常。' },
-          { time: '12:45', mode: '地鐵', modeIcon: 'train-front', title: '返回維也納市區享用午餐', duration: '約 2 小時', note: '飯後稍微休息整理，準備下午看球賽。' },
-          { time: '15:30', mode: '地鐵', modeIcon: 'train-front', title: '搭地鐵 U1 前往 Generali Arena 看足球賽', duration: '約 2.5 小時', note: '感受歐洲現場主場應援熱血氣氛！記得穿暖暖包＋毛帽。' },
-          { time: '19:00', mode: '地鐵', modeIcon: 'train-front', title: '普拉特公園 百年摩天輪 (Wiener Riesenrad)', duration: '約 1.5 小時', note: '搭乘復古木造車廂俯瞰維也納璀璨冬夜。' }
+          { time: '09:30', mode: '地鐵', modeIcon: 'train-front', title: '美泉宮 (Schönbrunn Palace) Grand Tour', mapsQuery: 'Schönbrunn Palace Vienna', duration: '約 2.5–3 小時', note: '參觀宮殿內部約 40 間房，感受龐大帝國框架與皇室日常。' },
+          { time: '12:45', mode: '地鐵', modeIcon: 'train-front', title: '返回維也納市區享用午餐', mapsQuery: 'Stephansplatz Vienna', duration: '約 2 小時', note: '飯後稍微休息整理，準備下午看球賽。' },
+          { time: '15:30', mode: '地鐵', modeIcon: 'train-front', title: '搭地鐵 U1 前往 Generali Arena 看足球賽', mapsQuery: 'Generali Arena Vienna', duration: '約 2.5 小時', note: '感受歐洲現場主場應援熱血氣氛！記得穿暖暖包＋毛帽。' },
+          { time: '19:00', mode: '地鐵', modeIcon: 'train-front', title: '普拉特公園 百年摩天輪 (Wiener Riesenrad)', mapsQuery: 'Wiener Riesenrad Vienna', duration: '約 1.5 小時', note: '搭乘復古木造車廂俯瞰維也納璀璨冬夜。' }
         ]
       },
       {
         day: 10, date: '2027/02/07', shortDate: '2/7', weekday: '日', city: '斯洛伐克一日遊', countryFlag: '🇦🇹🚆🇸🇰',
-        accent: '#5E7E63', stay: 'Adina Serviced Apartments Vienna（維也納）',
+        accent: '#5E7E63', stay: 'Adina Serviced Apartments Vienna（維也納）', stayMapsQuery: 'Adina Serviced Apartments Vienna',
         highlight: '當天在 Wien Hbf 售票機買「Bratislava-Ticket」（含來回火車＋當地市區電車，約 €18–20）！或備案留維也納逛奧地利國家圖書館。',
         stops: [
-          { time: '09:00', mode: '火車', modeIcon: 'train-front', title: 'Wien Hbf 搭 REX 8 ➔ Bratislava hl.st.', duration: '約 1 小時', note: '出站轉搭 1 號路面電車直達老城區最順路。' },
-          { time: '10:30', mode: '路面電車/步行', modeIcon: 'footprints', title: '布拉提斯拉瓦城堡 & 古樸老城區漫步', duration: '約 2.5 小時', note: '尋找街頭趣味雕像（最著名的下水道工人 Cumil！）。' },
-          { time: '13:00', mode: '步行', modeIcon: 'footprints', title: '品嚐斯洛伐克道地美食', duration: '約 1.5 小時', note: '必吃：傳統酸菜培根炒麵疙瘩 Strapačky、大蒜濃湯 Cesnaková polievka！' },
-          { time: '14:45', mode: '步行', modeIcon: 'footprints', title: '拜訪夢幻「藍色教堂」(Blue Church)', duration: '約 1 小時', note: '粉藍童話馬賽克外觀超夢幻；結束後搭車返回維也納。' }
+          { time: '09:00', mode: '火車', modeIcon: 'train-front', title: 'Wien Hbf 搭 REX 8 ➔ Bratislava hl.st.', mapsQuery: 'Bratislava hlavná stanica', duration: '約 1 小時', note: '出站轉搭 1 號路面電車直達老城區最順路。' },
+          { time: '10:30', mode: '路面電車/步行', modeIcon: 'footprints', title: '布拉提斯拉瓦城堡 & 古樸老城區漫步', mapsQuery: 'Bratislava Castle', duration: '約 2.5 小時', note: '尋找街頭趣味雕像（最著名的下水道工人 Cumil！）。' },
+          { time: '13:00', mode: '步行', modeIcon: 'footprints', title: '品嚐斯洛伐克道地美食', mapsQuery: 'Bratislava Old Town', duration: '約 1.5 小時', note: '必吃：傳統酸菜培根炒麵疙瘩 Strapačky、大蒜濃湯 Cesnaková polievka！' },
+          { time: '14:45', mode: '步行', modeIcon: 'footprints', title: '拜訪夢幻「藍色教堂」(Blue Church)', mapsQuery: 'Church of St. Elizabeth Blue Church Bratislava', duration: '約 1 小時', note: '粉藍童話馬賽克外觀超夢幻；結束後搭車返回維也納。' }
         ]
       },
       {
         day: 11, date: '2027/02/08', shortDate: '2/8', weekday: '一', city: '維也納 ➔ 薩爾茲堡', countryFlag: '🇦🇹',
-        accent: '#5E7E63', stay: 'Hotel Salzburg-Hauptbahnhof（薩爾茲堡）',
+        accent: '#5E7E63', stay: 'Hotel Salzburg-Hauptbahnhof（薩爾茲堡）', stayMapsQuery: 'Hotel Salzburg-Hauptbahnhof',
         highlight: '搭 RJX13162 頭等艙（已購票）！入住即享免費市區大眾運輸；薩爾茲堡要塞最佳拍攝時段為 14:00–15:30 順光。',
         stops: [
-          { time: '07:28', mode: '火車', modeIcon: 'train-front', title: '搭乘 RJX13162 頭等艙：Wien Hbf ➔ Salzburg Hbf', duration: '2 小時 25 分', note: '享受奧地利旗艦 Railjet 頭等艙舒適雪景車程。' },
-          { time: '09:53', mode: '步行', modeIcon: 'footprints', title: '抵達薩爾茲堡 & 飯店寄放行李領免費交通卡', duration: '約 1 小時', note: '入住即享免費大眾運輸（不含溫特山與高地要塞纜車）。' },
-          { time: '11:30', mode: '巴士/步行', modeIcon: 'bus', title: '莫札特出生地周邊老城漫步 & 沙赫蛋糕下午茶', duration: '約 2 小時', note: '逛糧食胡同、品嚐奧地利國寶級沙赫巧克力蛋糕。' },
-          { time: '14:00', mode: '纜車/步行', modeIcon: 'footprints', title: '薩爾茲堡要塞 (Hohensalzburg) & 買 0 歐元紀念鈔', duration: '約 2 小時', note: '14:00–15:30 光線最柔和，拍雪山＋老城完全不逆光！' }
+          { time: '07:28', mode: '火車', modeIcon: 'train-front', title: '搭乘 RJX13162 頭等艙：Wien Hbf ➔ Salzburg Hbf', mapsQuery: 'Salzburg Hauptbahnhof', duration: '2 小時 25 分', note: '享受奧地利旗艦 Railjet 頭等艙舒適雪景車程。' },
+          { time: '09:53', mode: '步行', modeIcon: 'footprints', title: '抵達薩爾茲堡 & 飯店寄放行李領免費交通卡', mapsQuery: 'Hotel Salzburg-Hauptbahnhof', duration: '約 1 小時', note: '入住即享免費大眾運輸（不含溫特山與高地要塞纜車）。' },
+          { time: '11:30', mode: '巴士/步行', modeIcon: 'bus', title: '莫札特出生地周邊老城漫步 & 沙赫蛋糕下午茶', mapsQuery: 'Mozart\'s Birthplace Salzburg', duration: '約 2 小時', note: '逛糧食胡同、品嚐奧地利國寶級沙赫巧克力蛋糕。' },
+          { time: '14:00', mode: '纜車/步行', modeIcon: 'footprints', title: '薩爾茲堡要塞 (Hohensalzburg) & 買 0 歐元紀念鈔', mapsQuery: 'Hohensalzburg Fortress Salzburg', duration: '約 2 小時', note: '14:00–15:30 光線最柔和，拍雪山＋老城完全不逆光！' }
         ]
       },
       {
         day: 12, date: '2027/02/09', shortDate: '2/9', weekday: '二', city: '薩爾茲堡 ➔ 哈修塔特', countryFlag: '🇦🇹',
-        accent: '#4A6B7C', stay: 'Seewirt - Zauner（哈修塔特）',
+        accent: '#4A6B7C', stay: 'Seewirt - Zauner（哈修塔特）', stayMapsQuery: 'Seewirt Zauner Hallstatt',
         highlight: '公車＋區間車＋過湖渡輪（船票 €4 只收現金）！下午 13:30 已預約鹽礦（Transaction #HT2936817）。',
         stops: [
-          { time: '07:15', mode: '巴士', modeIcon: 'bus', title: '飯店對面搭 Bus 150 ➔ Bad Ischl', duration: '約 1.5 小時', note: '穿越湖區絕美雪白公路。' },
-          { time: '09:10', mode: '火車', modeIcon: 'train-front', title: 'Bad Ischl Bahnhof 搭 ÖBB 區間車 ➔ Hallstatt Bahnhof', duration: '約 25 分鐘', note: '當天直接用 ÖBB App 購票即可。' },
-          { time: '09:40', mode: '渡輪', modeIcon: 'ship', title: '下坡搭渡輪橫越哈修塔特湖進市集廣場', duration: '約 15 分鐘', note: '直接向船長買單程票 €4（只收現金！），先到 Seewirt - Zauner 放行李。' },
-          { time: '13:30', mode: '步行/纜車', modeIcon: 'footprints', title: '哈修塔特鹽礦探險 (Salzwelten)', duration: '約 2.5–3 小時', note: '已預約完成（Transaction #HT2936817），體驗礦坑木滑梯與天空步道！' }
+          { time: '07:15', mode: '巴士', modeIcon: 'bus', title: '飯店對面搭 Bus 150 ➔ Bad Ischl', mapsQuery: 'Bad Ischl Bahnhof', duration: '約 1.5 小時', note: '穿越湖區絕美雪白公路。' },
+          { time: '09:10', mode: '火車', modeIcon: 'train-front', title: 'Bad Ischl Bahnhof 搭 ÖBB 區間車 ➔ Hallstatt Bahnhof', mapsQuery: 'Hallstatt Bahnhof', duration: '約 25 分鐘', note: '當天直接用 ÖBB App 購票即可。' },
+          { time: '09:40', mode: '渡輪', modeIcon: 'ship', title: '下坡搭渡輪橫越哈修塔特湖進市集廣場', mapsQuery: 'Hallstatt Markt Schiffsanlegestelle', duration: '約 15 分鐘', note: '直接向船長買單程票 €4（只收現金！），先到 Seewirt - Zauner 放行李。' },
+          { time: '13:30', mode: '步行/纜車', modeIcon: 'footprints', title: '哈修塔特鹽礦探險 (Salzwelten)', mapsQuery: 'Salzwelten Hallstatt', duration: '約 2.5–3 小時', note: '已預約完成（Transaction #HT2936817），體驗礦坑木滑梯與天空步道！' }
         ]
       },
       {
         day: 13, date: '2027/02/10', shortDate: '2/10', weekday: '三', city: '哈修塔特 ➔ CK小鎮', countryFlag: '🇦🇹🚐🇨🇿',
-        accent: '#C45B43', stay: 'Penzion Landauer（庫倫洛夫 CK 小鎮）',
+        accent: '#C45B43', stay: 'Penzion Landauer（庫倫洛夫 CK 小鎮）', stayMapsQuery: 'Penzion Landauer Český Krumlov',
         highlight: '13:20 搭 Bean Shuttle 直達 CK 小鎮（約 16:45 抵達）；已備妥「渡輪＋ÖBB 火車經 Linz 轉 FlixBus」完整備案。',
         stops: [
-          { time: '08:30', mode: '步行', modeIcon: 'footprints', title: '哈修塔特清晨湖景最後巡禮', duration: '約 3.5 小時', note: '趁一日遊團客還沒湧入前，拍下最寧靜的經典明信片角度。' },
-          { time: '13:20', mode: '接駁車', modeIcon: 'car', title: '搭乘 Bean Shuttle：哈修塔特 ➔ 庫倫洛夫 (CK 小鎮)', duration: '約 3.5 小時', note: '約 16:45 前抵達。備案：08:30 渡輪 ➔ ÖBB 經 Attnang-Puchheim 至 Linz Hbf ➔ FlixBus/Leo Express。' },
-          { time: '17:00', mode: '步行', modeIcon: 'footprints', title: 'Penzion Landauer 入住（現場付費 €78.53）& 夜遊中世紀小鎮', duration: '約 2 小時', note: '黃昏點燈後的伏爾塔瓦河彎道與城堡倒影如夢似幻。' }
+          { time: '08:30', mode: '步行', modeIcon: 'footprints', title: '哈修塔特清晨湖景最後巡禮', mapsQuery: 'Classic Village Viewpoint Hallstatt', duration: '約 3.5 小時', note: '趁一日遊團客還沒湧入前，拍下最寧靜的經典明信片角度。' },
+          { time: '13:20', mode: '接駁車', modeIcon: 'car', title: '搭乘 Bean Shuttle：哈修塔特 ➔ 庫倫洛夫 (CK 小鎮)', mapsQuery: 'Hallstatt Lahn Bus Terminal', duration: '約 3.5 小時', note: '約 16:45 前抵達。備案：08:30 渡輪 ➔ ÖBB 經 Attnang-Puchheim 至 Linz Hbf ➔ FlixBus/Leo Express。' },
+          { time: '17:00', mode: '步行', modeIcon: 'footprints', title: 'Penzion Landauer 入住（現場付費 €78.53）& 夜遊中世紀小鎮', mapsQuery: 'Penzion Landauer Český Krumlov', duration: '約 2 小時', note: '黃昏點燈後的伏爾塔瓦河彎道與城堡倒影如夢似幻。' }
         ]
       },
       {
         day: 14, date: '2027/02/11', shortDate: '2/11', weekday: '四', city: 'CK小鎮 ➔ 布拉格', countryFlag: '🇨🇿',
-        accent: '#C45B43', stay: 'R16 Residences Prague（布拉格）',
+        accent: '#C45B43', stay: 'R16 Residences Prague（布拉格）', stayMapsQuery: 'R16 Residences Prague',
         highlight: '上午悠閒逛童話 CK 小鎮，下午 14:00 搭 RegioJet 黃色巴士回布拉格（已購票，Platf 7）。',
         stops: [
-          { time: '09:00', mode: '步行', modeIcon: 'footprints', title: '庫倫洛夫城堡彩繪塔、老城廣場與河岸漫步', duration: '約 4 小時', note: '中世紀紅屋頂與冬日雪景相映，品嚐捷克煙囪捲與地窖豬腳。' },
-          { time: '14:00', mode: '巴士', modeIcon: 'bus', title: 'RegioJet 巴士：Český Krumlov, AN (Platf 7) ➔ Prague, Na Knížecí', duration: '2 小時 45 分', note: '16:45 抵達布拉格，已完成購票。' },
-          { time: '17:15', mode: '地鐵/電車', modeIcon: 'tram-front', title: '返回 R16 Residences Prague 入住並領回大行李箱', duration: '約 1 小時', note: '開啟最後 2 天的布拉格深度採買模式！' }
+          { time: '09:00', mode: '步行', modeIcon: 'footprints', title: '庫倫洛夫城堡彩繪塔、老城廣場與河岸漫步', mapsQuery: 'State Castle and Chateau Český Krumlov', duration: '約 4 小時', note: '中世紀紅屋頂與冬日雪景相映，品嚐捷克煙囪捲與地窖豬腳。' },
+          { time: '14:00', mode: '巴士', modeIcon: 'bus', title: 'RegioJet 巴士：Český Krumlov, AN (Platf 7) ➔ Prague, Na Knížecí', mapsQuery: 'Český Krumlov autobusové nádraží', duration: '2 小時 45 分', note: '16:45 抵達布拉格，已完成購票。' },
+          { time: '17:15', mode: '地鐵/電車', modeIcon: 'tram-front', title: '返回 R16 Residences Prague 入住並領回大行李箱', mapsQuery: 'R16 Residences Prague', duration: '約 1 小時', note: '開啟最後 2 天的布拉格深度採買模式！' }
         ]
       },
       {
         day: 15, date: '2027/02/12', shortDate: '2/12', weekday: '五', city: '布拉格', countryFlag: '🇨🇿',
-        accent: '#C45B43', stay: 'R16 Residences Prague（布拉格）',
+        accent: '#C45B43', stay: 'R16 Residences Prague（布拉格）', stayMapsQuery: 'R16 Residences Prague',
         highlight: '布拉格深度文化與採買日！拜訪慕夏博物館、挑選菠丹妮／刺蝟筆／伴手禮，整理戰利品。',
         stops: [
-          { time: '10:00', mode: '步行/地鐵', modeIcon: 'footprints', title: '慕夏博物館 (Mucha Museum)', duration: '約 1.5–2 小時', note: '欣賞新藝術運動大師阿爾豐斯・慕夏的細膩海報與畫作。' },
-          { time: '13:00', mode: '步行', modeIcon: 'footprints', title: '布拉格市區自由採買 & 咖啡館慢旅', duration: '約 4 小時', note: '補齊伴手禮、打包行李並使用行李秤確認重量。' }
+          { time: '10:00', mode: '步行/地鐵', modeIcon: 'footprints', title: '慕夏博物館 (Mucha Museum)', mapsQuery: 'Mucha Museum Prague', duration: '約 1.5–2 小時', note: '欣賞新藝術運動大師阿爾豐斯・慕夏的細膩海報與畫作。' },
+          { time: '13:00', mode: '步行', modeIcon: 'footprints', title: '布拉格市區自由採買 & 咖啡館慢旅', mapsQuery: 'Wenceslas Square Prague', duration: '約 4 小時', note: '補齊伴手禮、打包行李並使用行李秤確認重量。' }
         ]
       },
       {
@@ -1321,8 +1329,8 @@
         accent: '#4A6B7C', stay: '機上過夜（星宇航空 JX102）',
         highlight: '早上起床直接出發去布拉格機場 T1，預留退稅與託運時間！',
         stops: [
-          { time: '07:00', mode: '計程車/巴士', modeIcon: 'car', title: '退房並直接前往布拉格機場 T1 (PRG T1)', duration: '約 1 小時', note: '辦理退稅、報到與免稅店最後補貨。' },
-          { time: '10:25', mode: '飛機', modeIcon: 'plane', title: '搭乘星宇航空 JX102 飛返台北 (TPE T2)', duration: '直飛過夜', note: '帶著滿滿東歐回憶與照片回家！' }
+          { time: '07:00', mode: '計程車/巴士', modeIcon: 'car', title: '退房並直接前往布拉格機場 T1 (PRG T1)', mapsQuery: 'Václav Havel Airport Prague Terminal 1', duration: '約 1 小時', note: '辦理退稅、報到與免稅店最後補貨。' },
+          { time: '10:25', mode: '飛機', modeIcon: 'plane', title: '搭乘星宇航空 JX102 飛返台北 (TPE T2)', mapsQuery: 'Taiwan Taoyuan International Airport Terminal 2', duration: '直飛過夜', note: '帶著滿滿東歐回憶與照片回家！' }
         ]
       },
       {
@@ -1330,7 +1338,7 @@
         accent: '#5E7E63', stay: '溫暖的家',
         highlight: '情人節早晨 05:20 平安抵達桃園機場 T2，旅途圓滿結束！',
         stops: [
-          { time: '05:20', mode: '飛機', modeIcon: 'plane', title: '抵達桃園國際機場第二航廈 (TPE T2) ➔ 回家', duration: '平安返家', note: '整理照片與記帳結算！' }
+          { time: '05:20', mode: '飛機', modeIcon: 'plane', title: '抵達桃園國際機場第二航廈 (TPE T2) ➔ 回家', mapsQuery: 'Taiwan Taoyuan International Airport Terminal 2', duration: '平安返家', note: '整理照片與記帳結算！' }
         ]
       }
     ];
@@ -1892,6 +1900,14 @@
               ${h.url ? `<a href="${h.url}" target="_blank" rel="noopener noreferrer" class="text-[#4A6B7C] hover:text-[#C45B43]" title="開啟官網"><i data-lucide="external-link" class="w-4 h-4"></i></a>` : ''}
             </h3>
             <p class="text-xs sm:text-sm text-[#5C473A] mt-1.5 leading-relaxed">${escapeHtml(h.note)}</p>
+            ${h.mapsQuery ? `
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.mapsQuery)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF4F7] border border-[#4A6B7C] text-[#355261] text-xs font-bold hover:bg-[#4A6B7C] hover:text-white transition-colors">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>Google 地圖</span>
+                </a>
+                ${h.url ? `<a href="${h.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF2E4] border border-[#CBB59B] text-[#5C473A] text-xs font-bold hover:border-[#3E2F26] transition-colors"><i data-lucide="globe" class="w-3.5 h-3.5"></i><span>飯店官網</span></a>` : ''}
+              </div>
+            ` : ''}
           </div>
           <div class="pt-3 border-t border-dashed border-[#D5C1A8] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-bold text-[#3E2F26]">費用：${escapeHtml(h.price)} <span class="text-[#7A6557]">(${escapeHtml(h.payer)})</span></span>
@@ -1955,11 +1971,18 @@
               </div>
               <h3 class="text-xl sm:text-2xl font-black text-[#3E2F26] mt-1">${escapeHtml(d.city)}</h3>
             </div>
-            <div class="bg-[#FFFDF8] border-2 border-[#3E2F26] rounded-2xl px-3.5 py-2 text-xs sm:text-sm shadow-[2px_2px_0_#DFCBB5]">
-              <div class="text-[11px] font-bold text-[#7A6557] flex items-center gap-1">
-                <i data-lucide="bed-double" class="w-3.5 h-3.5 text-[#C45B43]"></i>當晚住宿
+            <div class="bg-[#FFFDF8] border-2 border-[#3E2F26] rounded-2xl px-3.5 py-2 text-xs sm:text-sm shadow-[2px_2px_0_#DFCBB5] w-full flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-[#7A6557] flex items-center gap-1">
+                  <i data-lucide="bed-double" class="w-3.5 h-3.5 text-[#C45B43]"></i>當晚住宿
+                </div>
+                <div class="font-black text-[#3E2F26] mt-0.5 truncate">${escapeHtml(d.stay)}</div>
               </div>
-              <div class="font-black text-[#3E2F26] mt-0.5">${escapeHtml(d.stay)}</div>
+              ${d.stayMapsQuery ? `
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.stayMapsQuery)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF4F7] border border-[#4A6B7C] text-[#355261] text-[11px] font-bold hover:bg-[#4A6B7C] hover:text-white transition-colors">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i><span>地圖</span>
+                </a>
+              ` : ''}
             </div>
           </div>
 
@@ -1982,8 +2005,17 @@
                       <i data-lucide="clock" class="w-3 h-3"></i>停留：${escapeHtml(s.duration)}
                     </span>
                   </div>
-                  <h4 class="text-base font-black text-[#3E2F26]">${escapeHtml(s.title)}</h4>
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-base font-black text-[#3E2F26] leading-snug">${escapeHtml(s.title)}</h4>
+                  </div>
                   <p class="text-xs sm:text-sm text-[#6B5546] mt-1 leading-relaxed">${escapeHtml(s.note)}</p>
+                  ${s.mapsQuery ? `
+                    <div class="mt-2">
+                      <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapsQuery)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF4F7] border border-[#4A6B7C] text-[#355261] text-[11px] font-bold hover:bg-[#4A6B7C] hover:text-white transition-colors">
+                        <i data-lucide="map-pin" class="w-3 h-3"></i><span>Google 地圖導航</span>
+                      </a>
+                    </div>
+                  ` : ''}
                 </div>
               </div>
             `).join('')}
