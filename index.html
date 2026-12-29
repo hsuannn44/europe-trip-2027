@@ -266,7 +266,7 @@
       <div class="bg-[#FAF4E8] px-3 py-1.5 border-t border-dashed border-[#DFCBB5] text-[10px] text-[#7A6557] flex items-center justify-between gap-2">
         <div class="flex items-center gap-1 min-w-0">
           <i id="cloud-status-icon" data-lucide="save" class="w-3 h-3 text-[#5E7E63] shrink-0"></i>
-          <span id="save-status-text" class="truncate">已自動儲存於本機（可綁定 Google 試算表即時共編）</span>
+          <span id="save-status-text" class="truncate">已自動儲存於本機（可綁定 Firebase 即時秒同步）</span>
         </div>
         <button id="btn-cloud-refresh" class="hidden shrink-0 px-2 py-0.5 rounded-full bg-[#E9F2EB] border border-[#5E7E63] text-[#325238] font-bold flex items-center gap-1">
           <i data-lucide="refresh-cw" class="w-2.5 h-2.5"></i><span>立即同步</span>
@@ -923,60 +923,60 @@
         </button>
       </div>
 
-      <!-- Google Sheets Real-Time Cloud Sync -->
-      <div class="bg-[#EEF6F0] border-2 border-[#5E7E63] rounded-2xl p-4 space-y-3">
+      <!-- Firebase Real-Time Cloud Sync -->
+      <div class="bg-[#FDF4E7] border-2 border-[#D69A3A] rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <div class="text-sm font-black text-[#2E5235] flex items-center gap-1.5">
-            <i data-lucide="sheet" class="w-4 h-4"></i>
-            <span>☁️ Google 試算表即時共編（推薦）</span>
+          <div class="text-sm font-black text-[#8E5B13] flex items-center gap-1.5">
+            <i data-lucide="flame" class="w-4 h-4 text-[#C45B43]"></i>
+            <span>🔥 Firebase 即時同步（推薦・免試算表）</span>
           </div>
-          <span id="gs-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF8] border border-[#5E7E63] text-[#5C473A]">未綁定</span>
+          <span id="fb-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF8] border border-[#D69A3A] text-[#7A6557]">未連線</span>
         </div>
-        <p class="text-[11px] text-[#3F5A44] leading-relaxed">
-          綁定免費的 Google 試算表後，你和旅伴在各自手機記帳、勾選行李或打卡，資料會<strong>自動即時同步到同一個試算表</strong>，不用手動傳同步碼！
+        <p class="text-[11px] text-[#5C473A] leading-relaxed">
+          連上免費的 Firebase Realtime Database 後，任一方新增記帳、改匯率、勾行李或蓋打卡章，<strong>雙方手機會在幾秒內自動更新且互不覆蓋</strong>，不用再按重新整理或傳同步碼！
         </p>
 
         <div class="space-y-2">
-          <label class="block text-[11px] font-bold text-[#2E5235]">Google Apps Script 網頁應用程式網址（/exec 結尾）</label>
-          <input id="gs-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs font-mono" />
+          <label class="block text-[11px] font-bold text-[#5C473A]">Firebase Realtime Database 網址</label>
+          <input id="fb-url-input" type="url" placeholder="https://你的專案-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full px-3 py-2 text-xs font-mono" />
           <div class="flex flex-wrap gap-2">
-            <button id="btn-gs-connect" class="sketch-btn bg-[#5E7E63] text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1">
-              <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>綁定並立即同步
+            <button id="btn-fb-connect" class="sketch-btn bg-[#C45B43] text-white px-3 py-1.5 text-xs font-bold flex items-center gap-1">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>連線並開啟即時同步
             </button>
-            <button id="btn-gs-copy-partner-link" class="sketch-btn bg-[#FFFDF8] text-[#2E5235] px-3 py-1.5 text-xs font-bold flex items-center gap-1">
-              <i data-lucide="link-2" class="w-3.5 h-3.5"></i>複製旅伴雲端連結
+            <button id="btn-fb-copy-partner-link" class="sketch-btn bg-[#FFFDF8] text-[#3E2F26] px-3 py-1.5 text-xs font-bold flex items-center gap-1">
+              <i data-lucide="link-2" class="w-3.5 h-3.5 text-[#4A6B7C]"></i>複製旅伴即時連結
             </button>
-            <button id="btn-gs-disconnect" class="hidden text-[11px] font-bold text-[#C45B43] underline px-1">解除綁定</button>
+            <button id="btn-fb-disconnect" class="hidden text-[11px] font-bold text-[#C45B43] underline px-1">解除連線</button>
           </div>
-          <div id="gs-sync-msg" class="text-[11px] font-bold text-[#3F5A44]"></div>
+          <div id="fb-sync-msg" class="text-[11px] font-bold text-[#5E7E63]"></div>
         </div>
 
-        <!-- Collapsible 4-Step Setup & Copyable Code.gs -->
-        <div class="pt-2 border-t border-dashed border-[#A8C4AD]">
-          <button id="btn-toggle-gs-guide" type="button" class="text-xs font-black text-[#4A6B7C] flex items-center gap-1 hover:underline">
+        <!-- Collapsible 3-Min Firebase Setup Guide -->
+        <div class="pt-2 border-t border-dashed border-[#DFCBB5]">
+          <button id="btn-toggle-fb-guide" type="button" class="text-xs font-black text-[#4A6B7C] flex items-center gap-1 hover:underline">
             <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-            <span>第一次設定？點我看 2 分鐘免費串接教學 &amp; 複製程式碼</span>
+            <span>第一次設定？點我看 3 分鐘免費 Firebase 設定步驟</span>
           </button>
-          <div id="gs-guide-box" class="hidden mt-2.5 space-y-2.5 bg-[#FFFDF8] border border-[#CBB59B] rounded-xl p-3 text-[11px] text-[#5C473A]">
+          <div id="fb-guide-box" class="hidden mt-2.5 space-y-2 bg-[#FFFDF8] border border-[#CBB59B] rounded-xl p-3 text-[11px] text-[#5C473A]">
             <ol class="list-decimal pl-4 space-y-1.5 leading-relaxed">
-              <li>開啟一個全新的 <strong>Google 試算表</strong>（命名如「2027東歐旅遊記帳」）。</li>
-              <li>點選上方選單 <strong>擴充功能 ➔ Apps Script</strong>，刪除裡面原本的程式碼，貼上下方整段程式碼並按儲存。</li>
-              <li>點右上角 <strong>部署 ➔ 新增部署作業</strong>，類型選「<strong>網頁應用程式</strong>」、執行身分選「<strong>我</strong>」、誰可以存取選「<strong>所有人</strong>」，按部署並完成授權。</li>
-              <li>複製產生的「網頁應用程式網址（<code>.../exec</code>）」，貼回上方輸入框按「<strong>綁定並立即同步</strong>」就完成囉！接著按「複製旅伴雲端連結」傳給 Nick，他打開就會自動連上同一份試算表。</li>
+              <li>開啟 <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer" class="text-[#C45B43] font-bold underline">Firebase Console</a>，用 Google 帳號登入並點 <strong>「建立專案」</strong>（例如命名 <code>europe-trip-2027</code>，Analytics 可關閉）。</li>
+              <li>左側選單點 <strong>建構 ➔ Realtime Database ➔ 建立資料庫</strong>（地區選新加坡 <code>asia-southeast1</code>，安全性規則先選「<strong>以測試模式啟動</strong>」）。</li>
+              <li><strong>延長規則期限（避免 2 月旅途中到期！）</strong>：點上方 <strong>「規則 (Rules)」</strong> 分頁，把內容改為下方規則並按「發布」。</li>
+              <li>切回 <strong>「資料 (Data)」</strong> 分頁，複製上方那串 <code>https://...firebasedatabase.app</code> 網址，貼回上方輸入框按 <strong>「連線並開啟即時同步」</strong>，再按 <strong>「複製旅伴即時連結」</strong> 傳給旅伴即可！</li>
             </ol>
             <div class="flex items-center justify-between pt-1">
-              <span class="font-bold text-[#3E2F26]">Apps Script 程式碼（Code.gs）：</span>
-              <button id="btn-copy-gs-code" type="button" class="sketch-btn bg-[#4A6B7C] text-white px-2.5 py-1 text-[11px] font-bold flex items-center gap-1">
-                <i data-lucide="copy" class="w-3 h-3"></i>一鍵複製程式碼
+              <span class="font-bold text-[#3E2F26]">建議的資料庫規則（有效至 2027/03/31）：</span>
+              <button id="btn-copy-fb-rules" type="button" class="sketch-btn bg-[#4A6B7C] text-white px-2.5 py-1 text-[11px] font-bold flex items-center gap-1">
+                <i data-lucide="copy" class="w-3 h-3"></i>複製規則
               </button>
             </div>
-            <pre id="gs-code-preview" class="bg-[#FAF4E8] border border-[#DFCBB5] rounded-lg p-2 text-[10px] font-mono overflow-x-auto max-h-36 whitespace-pre text-[#3E2F26]"></pre>
+            <pre id="fb-rules-preview" class="bg-[#FAF4E8] border border-[#DFCBB5] rounded-lg p-2 text-[10px] font-mono overflow-x-auto whitespace-pre text-[#3E2F26]"></pre>
           </div>
         </div>
       </div>
 
       <p class="text-[11px] text-[#7A6557] leading-relaxed">
-        💡 沒綁定 Google 試算表也沒關係！下方依然提供免雲端的「同步碼／JSON 備份」離線共編方式。
+        💡 沒網路或不想連 Firebase 時，下方依然提供「同步碼／JSON 備份」離線共編方式。
       </p>
 
       <!-- Step 1: Export / Share -->
@@ -1038,152 +1038,17 @@
     // 1. GROUNDED INITIAL DATA FROM 2027.xlsx
     // =========================================================================
     const STORAGE_KEY = 'ee_winter_trip_2027_v1';
-    const GS_URL_KEY = 'ee_winter_trip_2027_gs_url';
+    const FB_URL_KEY = 'ee_winter_trip_2027_fb_url';
+    // 如果想讓兩人直接開同一個 GitHub Pages 網址就自動連線，可以把你的 Firebase 網址貼在這裡（單引號內）：
+    const DEFAULT_FIREBASE_URL = '';
 
-    const APPS_SCRIPT_CODE = `// 2027 東歐冬日旅遊手冊 - Google 試算表即時共編後端 (Code.gs)
-function doGet(e) {
-  return respondJson(readAllData());
-}
-
-function doPost(e) {
-  try {
-    var payload = JSON.parse(e.postData.contents || '{}');
-    var merged = mergeAndWrite(payload);
-    return respondJson({ ok: true, data: merged, syncedAt: new Date().toISOString() });
-  } catch (err) {
-    return respondJson({ ok: false, error: String(err) });
-  }
-}
-
-function respondJson(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function getOrCreateSheet(ss, name, headers) {
-  var sh = ss.getSheetByName(name);
-  if (!sh) {
-    sh = ss.insertSheet(name);
-    sh.appendRow(headers);
-    sh.setFrozenRows(1);
-  }
-  return sh;
-}
-
-function readAllData() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var expSh = ss.getSheetByName('記帳明細');
-  if (!expSh || expSh.getLastRow() <= 1) {
-    return { ok: true, empty: true };
-  }
-  var expRows = expSh.getRange(2, 1, expSh.getLastRow() - 1, 10).getValues();
-  var expenses = expRows.filter(function(r){ return r[0]; }).map(function(r){
-    return {
-      id: String(r[0]),
-      date: formatDateCell(r[1]),
-      item: String(r[2] || ''),
-      category: String(r[3] || '其他'),
-      amount: Number(r[4]) || 0,
-      currency: String(r[5] || 'TWD'),
-      payer: String(r[6] || '共同'),
-      paid: r[7] === true || r[7] === 'TRUE' || r[7] === '已支付',
-      note: String(r[8] || ''),
-      updatedAt: Number(r[9]) || 0
-    };
-  });
-
-  var packing = [];
-  var pkSh = ss.getSheetByName('行李清單');
-  if (pkSh && pkSh.getLastRow() > 1) {
-    packing = pkSh.getRange(2, 1, pkSh.getLastRow() - 1, 5).getValues()
-      .filter(function(r){ return r[0]; })
-      .map(function(r){
-        return { id: String(r[0]), group: String(r[1]), name: String(r[2]), note: String(r[3] || ''), checked: r[4] === true || r[4] === 'TRUE' || r[4] === '完成' };
-      });
-  }
-
-  var spots = [];
-  var spSh = ss.getSheetByName('打卡紀錄');
-  if (spSh && spSh.getLastRow() > 1) {
-    spots = spSh.getRange(2, 1, spSh.getLastRow() - 1, 5).getValues()
-      .filter(function(r){ return r[0]; })
-      .map(function(r){
-        return { id: String(r[0]), city: String(r[1]), name: String(r[2]), tip: String(r[3] || ''), checked: r[4] === true || r[4] === 'TRUE' || r[4] === '已打卡' };
-      });
-  }
-
-  var rates = { TWD: 1, EUR: 36, CZK: 1.46, HUF: 0.085 };
-  var rtSh = ss.getSheetByName('匯率設定');
-  if (rtSh && rtSh.getLastRow() > 1) {
-    rtSh.getRange(2, 1, rtSh.getLastRow() - 1, 2).getValues().forEach(function(r){
-      if (r[0] && Number(r[1]) > 0) rates[String(r[0])] = Number(r[1]);
-    });
-  }
-
-  return { ok: true, empty: false, data: { rates: rates, expenses: expenses, packing: packing, spots: spots } };
-}
-
-function mergeAndWrite(incoming) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    var existing = readAllData();
-    var expList = Array.isArray(incoming.expenses) ? incoming.expenses : [];
-    var pkList = Array.isArray(incoming.packing) ? incoming.packing : [];
-    var spList = Array.isArray(incoming.spots) ? incoming.spots : [];
-    var rates = incoming.rates || { TWD: 1, EUR: 36, CZK: 1.46, HUF: 0.085 };
-
-    if (incoming.mode === 'merge' && !existing.empty && existing.data) {
-      var expMap = {};
-      existing.data.expenses.forEach(function(e){ expMap[e.id] = e; });
-      expList.forEach(function(e){
-        if (!expMap[e.id] || (e.updatedAt || 0) >= (expMap[e.id].updatedAt || 0)) expMap[e.id] = e;
-      });
-      expList = Object.keys(expMap).map(function(k){ return expMap[k]; });
+    const FB_RULES_TEXT = `{
+  "rules": {
+    "trip2027": {
+      ".read": "now < 1806537600000",
+      ".write": "now < 1806537600000"
     }
-
-    var expSh = getOrCreateSheet(ss, '記帳明細', ['ID', '日期', '項目', '分類', '原幣金額', '幣別', '付款人', '已支付', '備註', '更新時間']);
-    if (expSh.getLastRow() > 1) expSh.getRange(2, 1, expSh.getLastRow() - 1, 10).clearContent();
-    if (expList.length) {
-      expSh.getRange(2, 1, expList.length, 10).setValues(expList.map(function(e){
-        return [e.id, e.date, e.item, e.category, Number(e.amount)||0, e.currency, e.payer, e.paid ? '已支付' : '未支付', e.note || '', e.updatedAt || Date.now()];
-      }));
-    }
-
-    var pkSh = getOrCreateSheet(ss, '行李清單', ['ID', '分類', '物品名稱', '備註', '狀態']);
-    if (pkSh.getLastRow() > 1) pkSh.getRange(2, 1, pkSh.getLastRow() - 1, 5).clearContent();
-    if (pkList.length) {
-      pkSh.getRange(2, 1, pkList.length, 5).setValues(pkList.map(function(p){
-        return [p.id, p.group, p.name, p.note || '', p.checked ? '完成' : '未收納'];
-      }));
-    }
-
-    var spSh = getOrCreateSheet(ss, '打卡紀錄', ['ID', '城市', '景點名稱', '拍照亮點', '狀態']);
-    if (spSh.getLastRow() > 1) spSh.getRange(2, 1, spSh.getLastRow() - 1, 5).clearContent();
-    if (spList.length) {
-      spSh.getRange(2, 1, spList.length, 5).setValues(spList.map(function(s){
-        return [s.id, s.city, s.name, s.tip || '', s.checked ? '已打卡' : '未打卡'];
-      }));
-    }
-
-    var rtSh = getOrCreateSheet(ss, '匯率設定', ['幣別', '對台幣匯率']);
-    if (rtSh.getLastRow() > 1) rtSh.getRange(2, 1, rtSh.getLastRow() - 1, 2).clearContent();
-    var rtRows = Object.keys(rates).map(function(k){ return [k, rates[k]]; });
-    if (rtRows.length) rtSh.getRange(2, 1, rtRows.length, 2).setValues(rtRows);
-
-    return { rates: rates, expenses: expList, packing: pkList, spots: spList };
-  } finally {
-    lock.releaseLock();
   }
-}
-
-function formatDateCell(val) {
-  if (val instanceof Date) {
-    return Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM-dd');
-  }
-  return String(val || '');
 }`;
 
     const DEFAULT_RATES = { TWD: 1, EUR: 36.0, CZK: 1.46, HUF: 0.085 };
@@ -1617,49 +1482,65 @@ function formatDateCell(val) {
       }
     }
 
-    let googleSheetUrl = '';
-    let cloudSyncTimer = null;
+    let firebaseUrl = '';
+    let fbPollTimer = null;
+    let fbLastHash = '';
+    let fbIsSyncing = false;
 
-    function isValidAppsScriptUrl(url) {
-      return typeof url === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url.trim());
+    function normalizeFirebaseUrl(url) {
+      return String(url || '').trim().replace(/\/+$/, '');
     }
 
-    function loadGoogleSheetUrl() {
+    function isValidFirebaseUrl(url) {
+      const u = normalizeFirebaseUrl(url);
+      return /^https:\/\/[a-zA-Z0-9-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(u) ||
+             /^https:\/\/[a-zA-Z0-9-]+\.[a-z0-9-]+\.firebasedatabase\.app$/.test(u);
+    }
+
+    function loadFirebaseUrl() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const fromQuery = params.get('sheet');
-        if (fromQuery && isValidAppsScriptUrl(fromQuery)) {
-          googleSheetUrl = fromQuery.trim();
-          localStorage.setItem(GS_URL_KEY, googleSheetUrl);
+        const fromQuery = params.get('fb');
+        if (fromQuery && isValidFirebaseUrl(fromQuery)) {
+          firebaseUrl = normalizeFirebaseUrl(fromQuery);
+          localStorage.setItem(FB_URL_KEY, firebaseUrl);
           return;
         }
-        const saved = localStorage.getItem(GS_URL_KEY);
-        if (saved && isValidAppsScriptUrl(saved)) {
-          googleSheetUrl = saved.trim();
+        const saved = localStorage.getItem(FB_URL_KEY);
+        if (saved && isValidFirebaseUrl(saved)) {
+          firebaseUrl = normalizeFirebaseUrl(saved);
+          return;
         }
-      } catch (e) {}
+        if (DEFAULT_FIREBASE_URL && isValidFirebaseUrl(DEFAULT_FIREBASE_URL)) {
+          firebaseUrl = normalizeFirebaseUrl(DEFAULT_FIREBASE_URL);
+        }
+      } catch (e) {
+        if (DEFAULT_FIREBASE_URL && isValidFirebaseUrl(DEFAULT_FIREBASE_URL)) {
+          firebaseUrl = normalizeFirebaseUrl(DEFAULT_FIREBASE_URL);
+        }
+      }
     }
 
     function updateCloudUiStatus(msg, isError = false) {
-      const badge = document.getElementById('gs-badge');
+      const badge = document.getElementById('fb-badge');
       const refreshBtn = document.getElementById('btn-cloud-refresh');
-      const discBtn = document.getElementById('btn-gs-disconnect');
+      const discBtn = document.getElementById('btn-fb-disconnect');
       const statusText = document.getElementById('save-status-text');
-      const msgEl = document.getElementById('gs-sync-msg');
-      const urlInp = document.getElementById('gs-url-input');
+      const msgEl = document.getElementById('fb-sync-msg');
+      const urlInp = document.getElementById('fb-url-input');
 
-      if (urlInp && document.activeElement !== urlInp) urlInp.value = googleSheetUrl;
-      if (googleSheetUrl) {
+      if (urlInp && document.activeElement !== urlInp) urlInp.value = firebaseUrl;
+      if (firebaseUrl) {
         if (badge) {
-          badge.textContent = '☁️ 已連線';
+          badge.textContent = '🔥 即時同步中';
           badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#5E7E63] text-white border border-[#3E2F26]';
         }
         if (refreshBtn) refreshBtn.classList.remove('hidden');
         if (discBtn) discBtn.classList.remove('hidden');
       } else {
         if (badge) {
-          badge.textContent = '未綁定';
-          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF8] border border-[#5E7E63] text-[#5C473A]';
+          badge.textContent = '未連線';
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF8] border border-[#D69A3A] text-[#7A6557]';
         }
         if (refreshBtn) refreshBtn.classList.add('hidden');
         if (discBtn) discBtn.classList.add('hidden');
@@ -1671,67 +1552,143 @@ function formatDateCell(val) {
       }
     }
 
-    async function syncWithGoogleSheet(mode = 'pull_or_init', silent = false) {
-      if (!isValidAppsScriptUrl(googleSheetUrl)) return;
-      updateCloudUiStatus('☁️ 正在與 Google 試算表同步中...');
+    function arrayToKeyedMap(arr) {
+      const obj = {};
+      (arr || []).forEach(item => {
+        if (item && item.id) obj[item.id] = item;
+      });
+      return obj;
+    }
+
+    function keyedMapToArray(obj) {
+      if (!obj || typeof obj !== 'object') return [];
+      if (Array.isArray(obj)) return obj.filter(Boolean);
+      return Object.values(obj).filter(Boolean);
+    }
+
+    async function fbWritePath(subPath, dataObj, method = 'PUT') {
+      if (!isValidFirebaseUrl(firebaseUrl)) return;
       try {
-        if (mode === 'push' || mode === 'merge_push') {
-          const res = await fetch(googleSheetUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              mode: mode === 'merge_push' ? 'merge' : 'replace',
-              rates: state.rates,
-              expenses: state.expenses,
-              packing: state.packing,
-              spots: state.spots
-            })
-          });
-          const json = await res.json();
-          if (!json.ok) throw new Error(json.error || '寫入失敗');
-          if (json.data && Array.isArray(json.data.expenses)) {
-            state.rates = { ...DEFAULT_RATES, ...(json.data.rates || {}) };
-            state.expenses = json.data.expenses;
-            if (Array.isArray(json.data.packing) && json.data.packing.length) state.packing = json.data.packing;
-            if (Array.isArray(json.data.spots) && json.data.spots.length) state.spots = json.data.spots;
-            saveState(null, true);
-            renderAll();
-          }
-          const now = new Date();
-          const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-          updateCloudUiStatus(`☁️ 已同步至 Google 試算表 (${t})`);
-          if (!silent) showToast('☁️ 已與 Google 試算表同步完成！');
-        } else {
-          const res = await fetch(googleSheetUrl, { method: 'GET' });
-          const json = await res.json();
-          if (!json.ok) throw new Error(json.error || '讀取失敗');
-          if (json.empty) {
-            await syncWithGoogleSheet('push', silent);
-            return;
-          }
-          if (json.data && Array.isArray(json.data.expenses)) {
-            applyImportedPayload(json.data, 'replace');
-          }
-          const now = new Date();
-          const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-          updateCloudUiStatus(`☁️ 已從 Google 試算表載入最新資料 (${t})`);
-          if (!silent) showToast('☁️ 已載入 Google 試算表最新共編資料！');
+        const opts = { method };
+        if (method !== 'DELETE') {
+          opts.headers = { 'Content-Type': 'application/json' };
+          opts.body = JSON.stringify(dataObj);
         }
-      } catch (err) {
-        updateCloudUiStatus('⚠️ 試算表連線失敗（請確認部署權限為「所有人」且網址正確）', true);
-        if (!silent) showToast('無法連線至 Google 試算表，資料已先儲存在本機', 'err');
+        const res = await fetch(`${firebaseUrl}/trip2027/${subPath}.json`, opts);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const now = new Date();
+        const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        updateCloudUiStatus(`🔥 Firebase 即時同步中 (${t})`);
+      } catch (e) {
+        updateCloudUiStatus('⚠️ Firebase 寫入失敗（請檢查網路或資料庫規則期限）', true);
       }
     }
 
-    function scheduleCloudPush() {
-      if (!isValidAppsScriptUrl(googleSheetUrl)) return;
-      if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
-      cloudSyncTimer = setTimeout(() => {
-        syncWithGoogleSheet('push', true);
-      }, 900);
+    async function fbPushFullState(mergeFirst = false) {
+      if (!isValidFirebaseUrl(firebaseUrl)) return;
+      fbIsSyncing = true;
+      updateCloudUiStatus('🔥 正在連線至 Firebase...');
+      try {
+        if (mergeFirst) {
+          const checkRes = await fetch(`${firebaseUrl}/trip2027.json`);
+          if (!checkRes.ok) throw new Error('HTTP ' + checkRes.status);
+          const remote = await checkRes.json();
+          if (remote && remote.initialized) {
+            const remoteExp = keyedMapToArray(remote.expenses);
+            const remotePk = keyedMapToArray(remote.packing);
+            const remoteSp = keyedMapToArray(remote.spots);
+            applyImportedPayload({
+              rates: remote.rates || state.rates,
+              expenses: remoteExp,
+              packing: remotePk,
+              spots: remoteSp
+            }, 'merge', true);
+          }
+        }
+        const payload = {
+          initialized: true,
+          updatedAt: Date.now(),
+          rates: state.rates,
+          expenses: arrayToKeyedMap(state.expenses),
+          packing: arrayToKeyedMap(state.packing),
+          spots: arrayToKeyedMap(state.spots)
+        };
+        const res = await fetch(`${firebaseUrl}/trip2027.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        fbLastHash = JSON.stringify({ r: state.rates, e: state.expenses, p: state.packing, s: state.spots });
+        const now = new Date();
+        const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        updateCloudUiStatus(`🔥 Firebase 即時同步已連線 (${t})`);
+        startFirebasePolling();
+        return true;
+      } catch (err) {
+        updateCloudUiStatus('⚠️ Firebase 連線失敗（請確認網址正確且規則已開啟讀寫）', true);
+        showToast('Firebase 連線失敗，請檢查網址與規則設定', 'err');
+        return false;
+      } finally {
+        fbIsSyncing = false;
+      }
     }
 
-    function saveState(toastMsg, skipCloudPush = false) {
+    async function fbPullLatest(silent = true) {
+      if (!isValidFirebaseUrl(firebaseUrl) || fbIsSyncing) return;
+      if (silent && document.visibilityState === 'hidden') return;
+      try {
+        const res = await fetch(`${firebaseUrl}/trip2027.json`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const remote = await res.json();
+        if (!remote || !remote.initialized) {
+          if (!silent) await fbPushFullState(false);
+          return;
+        }
+        const nextRates = { ...DEFAULT_RATES, ...(remote.rates || {}) };
+        const nextExpenses = keyedMapToArray(remote.expenses);
+        const nextPacking = keyedMapToArray(remote.packing);
+        const nextSpots = keyedMapToArray(remote.spots);
+
+        const nextHash = JSON.stringify({ r: nextRates, e: nextExpenses, p: nextPacking, s: nextSpots });
+        if (nextHash !== fbLastHash) {
+          fbLastHash = nextHash;
+          state.rates = nextRates;
+          state.expenses = nextExpenses;
+          if (nextPacking.length) state.packing = nextPacking;
+          if (nextSpots.length) state.spots = nextSpots;
+          saveState(null, true);
+          renderAll();
+          if (silent) showToast('🔥 已收到旅伴最新更新！');
+        }
+        const now = new Date();
+        const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        updateCloudUiStatus(`🔥 Firebase 即時同步中 (${t})`);
+        if (!silent) showToast('🔥 已同步最新 Firebase 資料！');
+      } catch (err) {
+        if (!silent) {
+          updateCloudUiStatus('⚠️ 無法連線至 Firebase', true);
+          showToast('無法連線至 Firebase，目前顯示本機快取', 'err');
+        }
+      }
+    }
+
+    function startFirebasePolling() {
+      stopFirebasePolling();
+      if (!isValidFirebaseUrl(firebaseUrl)) return;
+      fbPollTimer = setInterval(() => {
+        fbPullLatest(true);
+      }, 4000);
+    }
+
+    function stopFirebasePolling() {
+      if (fbPollTimer) {
+        clearInterval(fbPollTimer);
+        fbPollTimer = null;
+      }
+    }
+
+    function saveState(toastMsg, skipCloudSync = false) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           rates: state.rates,
@@ -1740,15 +1697,17 @@ function formatDateCell(val) {
           spots: state.spots
         }));
         const el = document.getElementById('save-status-text');
-        if (el && !googleSheetUrl) {
+        if (el && !firebaseUrl) {
           const now = new Date();
           el.textContent = `已自動儲存於本機 (${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')})`;
         }
       } catch (e) {
         const el = document.getElementById('save-status-text');
-        if (el && !googleSheetUrl) el.textContent = '目前為工作階段記憶（可用同步碼備份）';
+        if (el && !firebaseUrl) el.textContent = '目前為工作階段記憶（可用同步碼備份）';
       }
-      if (!skipCloudPush) scheduleCloudPush();
+      if (!skipCloudSync && isValidFirebaseUrl(firebaseUrl)) {
+        fbLastHash = JSON.stringify({ r: state.rates, e: state.expenses, p: state.packing, s: state.spots });
+      }
       if (toastMsg) showToast(toastMsg);
     }
 
@@ -1858,7 +1817,7 @@ function formatDateCell(val) {
       return JSON.parse(jsonStr);
     }
 
-    function applyImportedPayload(payload, mode = 'merge') {
+    function applyImportedPayload(payload, mode = 'merge', skipPush = false) {
       if (!payload || !Array.isArray(payload.expenses)) {
         showToast('同步碼格式不正確，請重新確認', 'err');
         return false;
@@ -1899,7 +1858,8 @@ function formatDateCell(val) {
           state.spots = Array.from(spMap.values());
         }
       }
-      saveState(mode === 'merge' ? '已成功與旅伴資料智慧合併！' : '已套用旅伴資料！');
+      saveState(skipPush ? null : (mode === 'merge' ? '已成功與旅伴資料智慧合併！' : '已套用旅伴資料！'), true);
+      if (!skipPush && isValidFirebaseUrl(firebaseUrl)) fbPushFullState(false);
       renderAll();
       return true;
     }
@@ -2286,6 +2246,7 @@ function formatDateCell(val) {
             item.paid = !item.paid;
             item.updatedAt = Date.now();
             saveState(item.paid ? '已標記為「已支付」' : '已標記為「未支付」');
+            fbWritePath('expenses/' + item.id, item, 'PUT');
             renderAll();
           }
         });
@@ -2302,6 +2263,7 @@ function formatDateCell(val) {
           openConfirmModal('刪除記帳項目', `確定要刪除「${item.item}」嗎？`, () => {
             state.expenses = state.expenses.filter(x => x.id !== item.id);
             saveState('已刪除該筆花費');
+            fbWritePath('expenses/' + item.id, null, 'DELETE');
             renderAll();
           });
         });
@@ -2407,6 +2369,7 @@ function formatDateCell(val) {
           if (item) {
             item.checked = cb.checked;
             saveState();
+            fbWritePath('packing/' + item.id, item, 'PUT');
             renderPacking();
             renderHeaderStats();
           }
@@ -2415,8 +2378,10 @@ function formatDateCell(val) {
 
       container.querySelectorAll('button[data-del-pack]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.packing = state.packing.filter(p => p.id !== btn.dataset.delPack);
+          const delId = btn.dataset.delPack;
+          state.packing = state.packing.filter(p => p.id !== delId);
           saveState('已移除行李項目');
+          fbWritePath('packing/' + delId, null, 'DELETE');
           renderPacking();
           renderHeaderStats();
         });
@@ -2475,6 +2440,7 @@ function formatDateCell(val) {
           if (sp) {
             sp.checked = !sp.checked;
             saveState(sp.checked ? `已打卡「${sp.name}」！` : '已取消打卡章');
+            fbWritePath('spots/' + sp.id, sp, 'PUT');
             renderSpots();
           }
         });
@@ -2550,6 +2516,7 @@ function formatDateCell(val) {
           if (val > 0) {
             state.rates[cur] = val;
             saveState();
+            fbWritePath('rates', state.rates, 'PUT');
             renderHeaderStats();
             renderSummary();
             renderLedger();
@@ -2600,14 +2567,17 @@ function formatDateCell(val) {
           const target = state.expenses.find(x => x.id === id);
           if (target) {
             Object.assign(target, { date, item, category, amount, currency, payer, paid, note, updatedAt: Date.now() });
+            fbWritePath('expenses/' + target.id, target, 'PUT');
           }
           saveState('已更新該筆花費！');
         } else {
-          state.expenses.push({
+          const newExp = {
             id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             date, item, category, amount, currency, payer, paid, note, updatedAt: Date.now()
-          });
+          };
+          state.expenses.push(newExp);
           saveState('已新增一筆花費並自動加總！');
+          fbWritePath('expenses/' + newExp.id, newExp, 'PUT');
         }
         resetExpenseForm();
         renderAll();
@@ -2641,10 +2611,12 @@ function formatDateCell(val) {
         const name = document.getElementById('pack-name').value.trim();
         const note = document.getElementById('pack-note').value.trim();
         if (!name) return;
-        state.packing.push({
+        const newPk = {
           id: 'pk_' + Date.now(),
           group, name, note, checked: false
-        });
+        };
+        state.packing.push(newPk);
+        fbWritePath('packing/' + newPk.id, newPk, 'PUT');
         document.getElementById('pack-name').value = '';
         document.getElementById('pack-note').value = '';
         saveState('已新增行李準備項目！');
@@ -2662,7 +2634,9 @@ function formatDateCell(val) {
         const name = document.getElementById('spot-name').value.trim();
         const tip = document.getElementById('spot-tip').value.trim() || '旅途私房打卡景點！';
         if (!name) return;
-        state.spots.push({ id: 'sp_' + Date.now(), city, name, tip, checked: false });
+        const newSp = { id: 'sp_' + Date.now(), city, name, tip, checked: false };
+        state.spots.push(newSp);
+        fbWritePath('spots/' + newSp.id, newSp, 'PUT');
         document.getElementById('spot-name').value = '';
         document.getElementById('spot-tip').value = '';
         document.getElementById('spot-add-form').classList.add('hidden');
@@ -2674,52 +2648,54 @@ function formatDateCell(val) {
       const openSync = () => {
         document.getElementById('sync-export-box').value = encodeSyncPayload();
         document.getElementById('sync-import-box').value = '';
-        document.getElementById('gs-code-preview').textContent = APPS_SCRIPT_CODE;
+        document.getElementById('fb-rules-preview').textContent = FB_RULES_TEXT;
         updateCloudUiStatus();
         document.getElementById('sync-modal').classList.remove('hidden');
         lucide.createIcons();
       };
 
-      document.getElementById('btn-toggle-gs-guide').addEventListener('click', () => {
-        document.getElementById('gs-guide-box').classList.toggle('hidden');
+      document.getElementById('btn-toggle-fb-guide').addEventListener('click', () => {
+        document.getElementById('fb-guide-box').classList.toggle('hidden');
       });
 
-      document.getElementById('btn-copy-gs-code').addEventListener('click', () => {
-        copyTextSafe(APPS_SCRIPT_CODE);
+      document.getElementById('btn-copy-fb-rules').addEventListener('click', () => {
+        copyTextSafe(FB_RULES_TEXT);
       });
 
-      document.getElementById('btn-gs-connect').addEventListener('click', () => {
-        const val = (document.getElementById('gs-url-input').value || '').trim();
-        if (!isValidAppsScriptUrl(val)) {
-          showToast('請輸入正確的 Google Apps Script 網址（須為 https://script.google.com/macros/s/.../exec）', 'err');
+      document.getElementById('btn-fb-connect').addEventListener('click', async () => {
+        const val = normalizeFirebaseUrl(document.getElementById('fb-url-input').value);
+        if (!isValidFirebaseUrl(val)) {
+          showToast('請輸入正確的 Firebase Realtime Database 網址（https://...firebasedatabase.app）', 'err');
           return;
         }
-        googleSheetUrl = val;
-        try { localStorage.setItem(GS_URL_KEY, googleSheetUrl); } catch (e) {}
-        updateCloudUiStatus('☁️ 已儲存網址，開始同步...');
-        syncWithGoogleSheet('merge_push', false);
+        firebaseUrl = val;
+        try { localStorage.setItem(FB_URL_KEY, firebaseUrl); } catch (e) {}
+        const ok = await fbPushFullState(true);
+        if (ok) showToast('🔥 已成功連線 Firebase，雙方記帳即時自動同步！');
       });
 
-      document.getElementById('btn-gs-copy-partner-link').addEventListener('click', () => {
-        const val = (document.getElementById('gs-url-input').value || googleSheetUrl || '').trim();
-        if (!isValidAppsScriptUrl(val)) {
-          showToast('請先貼上並綁定 Google Apps Script 網址', 'err');
+      document.getElementById('btn-fb-copy-partner-link').addEventListener('click', () => {
+        const val = normalizeFirebaseUrl(document.getElementById('fb-url-input').value || firebaseUrl);
+        if (!isValidFirebaseUrl(val)) {
+          showToast('請先貼上並連線 Firebase 網址', 'err');
           return;
         }
         const base = window.location.href.split('?')[0].split('#')[0];
-        copyTextSafe(`${base}?sheet=${encodeURIComponent(val)}`);
+        copyTextSafe(`${base}?fb=${encodeURIComponent(val)}`);
       });
 
-      document.getElementById('btn-gs-disconnect').addEventListener('click', () => {
-        googleSheetUrl = '';
-        try { localStorage.removeItem(GS_URL_KEY); } catch (e) {}
-        updateCloudUiStatus('已解除 Google 試算表綁定（改回本機儲存）');
-        showToast('已解除雲端試算表綁定');
+      document.getElementById('btn-fb-disconnect').addEventListener('click', () => {
+        stopFirebasePolling();
+        firebaseUrl = '';
+        try { localStorage.removeItem(FB_URL_KEY); } catch (e) {}
+        updateCloudUiStatus('已解除 Firebase 連線（改回本機儲存）');
+        showToast('已解除 Firebase 即時同步');
       });
 
       document.getElementById('btn-cloud-refresh').addEventListener('click', () => {
-        syncWithGoogleSheet('pull_or_init', false);
+        fbPullLatest(false);
       });
+
       document.getElementById('btn-open-sync-modal').addEventListener('click', openSync);
       document.getElementById('btn-ledger-sync').addEventListener('click', openSync);
       document.getElementById('btn-close-sync-modal').addEventListener('click', () => {
@@ -2794,7 +2770,8 @@ function formatDateCell(val) {
           state.expenses = JSON.parse(JSON.stringify(INITIAL_EXPENSES));
           state.packing = JSON.parse(JSON.stringify(INITIAL_PACKING));
           state.spots = JSON.parse(JSON.stringify(INITIAL_SPOTS));
-          saveState('已還原為原始 Excel 資料');
+          saveState('已還原為原始 Excel 資料', true);
+          if (isValidFirebaseUrl(firebaseUrl)) fbPushFullState(false);
           renderAll();
           document.getElementById('sync-modal').classList.add('hidden');
         });
@@ -2839,15 +2816,21 @@ function formatDateCell(val) {
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      loadGoogleSheetUrl();
+      loadFirebaseUrl();
       bindEvents();
       renderAll();
       updateTwdPreview();
       checkUrlHashSync();
       updateCloudUiStatus();
-      if (googleSheetUrl) {
-        syncWithGoogleSheet('pull_or_init', true);
+      if (firebaseUrl) {
+        fbPullLatest(true);
+        startFirebasePolling();
       }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && firebaseUrl) {
+          fbPullLatest(true);
+        }
+      });
     });
   </script>
 </body>
