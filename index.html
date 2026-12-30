@@ -1444,6 +1444,70 @@
       }
     ];
 
+    const SAVED_FOOD_BY_DAY = {
+      2: [
+        { name: 'Grand Café Orient', near: '近火藥塔・黑聖母之家 2F', note: '早餐推薦（世界唯一立體派咖啡廳）', mapsQuery: 'Grand Café Orient Prague' },
+        { name: 'La Republica Restaurant', near: '近火藥塔・Na Poříčí', note: '烤鴨肉很嫩，有附其他配菜', mapsQuery: 'La Republica Restaurant Prague' },
+        { name: 'Naše maso', near: '老城區 Dlouhá 街', note: '牛肉好吃（人氣屠夫肉品店）', mapsQuery: 'Naše maso Prague' },
+        { name: 'Ribs of Prague', near: '老城廣場旁 Melantrichova 5', note: '烤豬膝蓋／百靈果推薦', mapsQuery: 'Ribs of Prague Melantrichova' },
+        { name: 'Arte Bianca Bakery & Caffè', near: '老城區步行沿途', note: '開心果可頌', mapsQuery: 'Arte Bianca Bakery & Caffè Prague' },
+        { name: 'Crème de la Crème', near: '老城區 Husova 12・往查理大橋順路', note: '義式冰淇淋・排隊很快', mapsQuery: 'Crème de la Crème Husova Prague' }
+      ],
+      3: [
+        { name: "Pork's Mostecka", near: '小城區 Mostecká 16・查理大橋西端 2 分鐘', note: 'threads 推薦、推薦啤酒冰淇淋', mapsQuery: "Pork's Mostecka Prague" },
+        { name: 'Prague croissants', near: '小城區 U Lužického semináře・城堡下山沿途', note: '煙囪捲', mapsQuery: 'Prague croissants Malá Strana' },
+        { name: '(A)void cafe', near: '伏爾塔瓦河岸 Náplavka・回飯店順路', note: '河岸酒吧・有很酷的門', mapsQuery: '(A)void cafe Prague' }
+      ],
+      4: [
+        { name: 'Kürtőskalács Ház', near: '就在西站 Nyugati / T62 飯店旁', note: '平價煙囪捲', mapsQuery: 'Kürtőskalács Ház Budapest Nyugati' },
+        { name: 'Lehel Market', near: '西站往北 1 站地鐵・近 T62 飯店', note: '當地市場／Lángos 麵包', mapsQuery: 'Lehel Market Budapest' }
+      ],
+      5: [
+        { name: 'Best Langos', near: '佩斯 Hunyadi tér（週二～五 07:00–16:00，週二有開！）', note: '匈牙利最經典現炸大餅（炸披薩）', mapsQuery: 'Best Langos Hunyadi tér Budapest' },
+        { name: 'Pichler Chimney Cake & Gelato', near: '佩斯市中心 Kossuth Lajos utca 4', note: '煙囪捲', mapsQuery: 'Pichler Chimney Cake & Gelato Budapest' }
+      ],
+      6: [
+        { name: 'Mama Goulash', near: '猶太區 Dob utca 31・近廢墟酒吧', note: '麵包碗燉牛肉湯', mapsQuery: 'Mama Goulash Dob utca 31 Budapest' },
+        { name: 'Mama Goulash - Schnitzel House', near: '猶太區 Dob utca 16・近廢墟酒吧', note: '炸肉排專賣店', mapsQuery: 'Mama Goulash Schnitzel House Budapest' },
+        { name: 'Gettó Gulyás', near: '猶太區 Wesselényi utca 18・Szimpla Kert 步行 3 分鐘', note: 'IG 推薦匈牙利料理', mapsQuery: 'Gettó Gulyás Budapest' },
+        { name: 'CHIMNEY CAKE ZONE', near: '猶太區 Dob utca 1／Wesselényi utca 28', note: '煙囪捲', mapsQuery: 'Chimney Cake Zone Budapest' }
+      ],
+      7: [
+        { name: '布達佩斯中央市場', near: '本日行程本體', note: '一樓買紅椒粉、二樓吃現炸 Lángos 與傳統料理', mapsQuery: 'Central Market Hall Budapest' },
+        { name: 'Pichler Chimney Cake & Gelato', near: '中央市場往北步行約 10 分鐘', note: '煙囪捲', mapsQuery: 'Pichler Chimney Cake & Gelato Budapest' }
+      ],
+      8: [
+        { name: '德梅爾咖啡店 (Demel)', near: '就在霍夫堡正對面 Kohlmarkt 14（步行 2 分鐘）', note: '皇帝煎餅', mapsQuery: 'Demel Kohlmarkt 14 Vienna' },
+        { name: 'Demel (Stephansplatz)', near: '聖史蒂芬廣場 12 號・老城區', note: '好吃鬆餅', mapsQuery: 'Demel Stephansplatz 12 Vienna' },
+        { name: 'The Coffee Stephansplatz', near: '聖史蒂芬廣場・老城漫步沿途', note: '咖啡＋可頌', mapsQuery: 'The Coffee Stephansplatz Vienna' },
+        { name: 'Schnitzel One', near: '老城區 Neuer Markt 8A・霍夫堡步行 5 分鐘', note: '豬排不會柴的店', mapsQuery: 'Schnitzel One Neuer Markt Vienna' },
+        { name: 'Ribs of Vienna', near: '老城區 Weihburggasse 22', note: '一公尺豬肋排人氣地窖餐廳', mapsQuery: 'Ribs of Vienna' },
+        { name: 'Öfferl - Schottengasse 3a', near: '沃蒂夫教堂 Votivkirche 步行 3 分鐘', note: '人氣手工麵包店', mapsQuery: 'Öfferl Schottengasse 3a Vienna' },
+        { name: 'Gasthaus Rebhuhn', near: '第 9 區 Berggasse 24・沃蒂夫教堂步行 8 分鐘', note: '豬排 threads 推薦', mapsQuery: 'Gasthaus Rebhuhn Vienna' }
+      ],
+      9: [
+        { name: 'Gelateria La Romana dal 1947', near: '第 7 區 Stiftgasse 15-17・美泉宮回市區順路', note: '人氣義式冰淇淋', mapsQuery: 'Gelateria La Romana Stiftgasse Vienna' },
+        { name: 'toast.ed', near: '第 6 區 Gumpendorfer Straße 38・美泉宮回市區順路', note: '人氣吐司餐廳', mapsQuery: 'toast.ed Gumpendorfer Straße Vienna' },
+        { name: 'Bratenwirtschaft', near: '第 3 區 Kegelgasse 32・往普拉特摩天輪順路', note: '奧地利餐廳・threads 推薦', mapsQuery: 'Bratenwirtschaft Kegelgasse Vienna' }
+      ],
+      12: [
+        { name: 'Zum Bader Gastwirtschaft', near: '哈修塔特市集廣場旁 Wolfengasse 57（⚠️ 週三四公休，週二 11:30–17:00 有開！）', note: 'ribs 肉很厚肥瘦比例超好、份量超大', mapsQuery: 'Zum Bader Gastwirtschaft Hallstatt' },
+        { name: 'Rührwerk Hallstatt Ofenfrische Schaumrollen', near: '哈修塔特 Seestraße 179・飯店步行 2 分鐘', note: '網友推薦奶油卷', mapsQuery: 'Rührwerk Hallstatt' }
+      ],
+      13: [
+        { name: 'Rührwerk Hallstatt Ofenfrische Schaumrollen', near: '上午哈修塔特 Seestraße 179（10:00 開門，搭接駁車前可買）', note: '網友推薦奶油卷', mapsQuery: 'Rührwerk Hallstatt' },
+        { name: '橋牌 啤酒&漢堡 (Můstek Burger)', near: '傍晚抵 CK 小鎮老城・地窖餐廳轉角', note: '網友說漢堡比地窖好吃（營業時間較隨性）', mapsQuery: 'Můstek Burger Český Krumlov' }
+      ],
+      14: [
+        { name: '橋牌 啤酒&漢堡 (Můstek Burger)', near: 'CK 小鎮老城區中心・地窖餐廳轉角', note: '網友說漢堡比地窖好吃', mapsQuery: 'Můstek Burger Český Krumlov' },
+        { name: 'Muzeum čokolády - Chocolaterie museum Krumlov', near: 'CK 小鎮老城區', note: '現做巧克力好吃', mapsQuery: 'Chocolaterie museum Krumlov' }
+      ],
+      15: [
+        { name: 'FAT CAT Downtown', near: '就在瓦茨拉夫廣場 Václavské nám. 45・採買順路', note: '好吃的牛排／漢堡', mapsQuery: 'FAT CAT Downtown Prague' },
+        { name: 'PAUL', near: '布拉格市中心／瓦茨拉夫廣場周邊分店', note: '晚上八點後會打折，半價！', mapsQuery: 'PAUL Bakery Wenceslas Square Prague' }
+      ]
+    };
+
     const INTERCITY_TRANSPORT = [
       { route: '布拉格 ➔ 布達佩斯', date: '1/31 – 2/1', operator: '捷克國鐵 ČD 臥鋪夜車', code: 'EN 10577', time: '21:58 ➔ 08:29', stations: 'Praha hl. n. ➔ Budapest-Nyugati（西站）', status: '已購票', statusColor: 'bg-[#E9F2EB] text-[#325238] border-[#5E7E63]', price: 'NT$8,805 (Nick)', tip: '已於 ČD 官網購票完成，PDF 車票存手機備查。' },
       { route: '布達佩斯 ➔ 維也納', date: '2/5 (五)', operator: '匈牙利國鐵 MÁV / ÖBB', code: 'RJX62', time: '09:30 ➔ 12:20', stations: 'Budapest-Keleti（東站）➔ Wien Hbf', status: '已購票', statusColor: 'bg-[#E9F2EB] text-[#325238] border-[#5E7E63]', price: 'NT$1,300 (Nick)', tip: '從 T62 Hotel 搭車去東站 Keleti，建議提早 15–20 分鐘上車搶大件行李架旁座位。' },
@@ -2260,6 +2324,33 @@
               </div>
             `).join('')}
           </div>
+          ${(SAVED_FOOD_BY_DAY[d.day] && SAVED_FOOD_BY_DAY[d.day].length) ? `
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5">
+              <div class="bg-[#FFF9ED] border-2 border-dashed border-[#D69A3A] rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <div class="text-xs font-black text-[#8B5A12] flex items-center gap-1.5">
+                    <span>🍽️</span>
+                    <span>順路口袋美食提醒（你的東歐清單）</span>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FDF0D5] text-[#7D5212] border border-[#E5C687]">不排餐・經過參考</span>
+                </div>
+                <div class="space-y-2">
+                  ${SAVED_FOOD_BY_DAY[d.day].map(f => `
+                    <div class="bg-[#FFFDF8] border border-[#E5D4BE] rounded-xl px-3 py-2 flex items-start justify-between gap-2">
+                      <div class="min-w-0 space-y-0.5">
+                        <div class="text-xs font-black text-[#3E2F26]">${escapeHtml(f.name)}</div>
+                        <div class="text-[11px] font-bold text-[#4A6B7C]">📍 ${escapeHtml(f.near)}</div>
+                        ${f.note ? `<div class="text-[11px] text-[#6B5546]">💬 ${escapeHtml(f.note)}</div>` : ''}
+                      </div>
+                      <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.mapsQuery)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#EEF4F7] border border-[#4A6B7C] text-[#355261] text-[10px] font-bold hover:bg-[#4A6B7C] hover:text-white transition-colors">
+                        <i data-lucide="map-pin" class="w-3 h-3"></i><span>地圖</span>
+                      </a>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
         </div>
       `;
     }
